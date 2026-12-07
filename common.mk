@@ -69,8 +69,7 @@ $(call soong_config_set,samsungAudioVars,soundbooster_dsp_library,//vendor/samsu
 # Bluetooth
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.samsung \
-    libbt-vendor \
-    bt_did.slsi.conf
+    libbt-vendor
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
@@ -95,7 +94,7 @@ PRODUCT_PACKAGES += \
 
 # Codec2
 PRODUCT_PACKAGES += \
-    samsung.hardware.media.c2-service
+    samsung.hardware.media.c2@1.2-service
 
 PRODUCT_PACKAGES += \
     libExynosC2H264Dec \
@@ -299,6 +298,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/samsung_slsi/scsc_wifibt/wifi_hal \
     hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib \
     hardware/samsung_slsi-linaro/exynos/cpboot_v3 \
+    hardware/samsung_slsi-linaro/exynos/gralloc/gralloc4 \
     hardware/samsung_slsi-linaro/exynos/libaudio/audiohal_comv1 \
     hardware/samsung_slsi-linaro/exynos/libaudio/audiohal_comv1/proxy
 
