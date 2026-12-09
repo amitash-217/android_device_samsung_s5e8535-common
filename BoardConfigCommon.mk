@@ -6,8 +6,10 @@
 
 COMMON_PATH := device/samsung/s5e8535-common
 
+BOARD_KERNEL_SEPARATED_DTBO := true
 # Inherit the proprietary files
 include vendor/samsung/s5e8535-common/BoardConfigVendor.mk
+include vendor/lineage/config/BoardConfigLineage.mk
 
 # Architecture
 TARGET_ARCH := arm64
@@ -60,7 +62,6 @@ TARGET_SCREEN_DENSITY := 450
 include hardware/samsung_slsi-linaro/config/BoardConfig8535.mk
 
 # DTBO / dtbs
-BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
@@ -128,7 +129,6 @@ TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 # Recovery
 TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab_s5e8535.recovery
 BOARD_USES_FULL_RECOVERY_IMAGE := true
-BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true
 BOARD_HAS_DOWNLOAD_MODE := true
@@ -139,7 +139,6 @@ BOARD_RECOVERY_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_RECOVERY_MKBOOTIMG_ARGS += --second_offset $(BOARD_KERNEL_SECOND_OFFSET)
 BOARD_RECOVERY_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE) --board $(BOARD_NAME)
 BOARD_RECOVERY_MKBOOTIMG_ARGS += --dtb_offset 0x00000000
-BOARD_INCLUDE_RECOVERY_DTBO := true
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 100663296
 
 # Releasetools
